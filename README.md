@@ -1,30 +1,28 @@
-# 🎯 Crosshair
+<div align="center">
 
-**A lightweight custom crosshair overlay for Windows.**
+<img src="banner.svg" alt="Crosshair" width="100%">
 
-Crosshair is a small C++ program that draws your own crosshair in the center of the screen, on top of your game.
+[![Скачать](https://img.shields.io/badge/⬇_Скачать-Crosshair.exe-1eff6a?style=for-the-badge)](https://github.com/LineageHelper/Crosshair/raw/main/Crosshair.exe)
 
-### ⬇️ [Download Crosshair.exe](https://github.com/LineageHelper/Crosshair/raw/main/Crosshair.exe)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square) ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square)
 
-## ✨ Features
+</div>
 
-- **Custom lines, dot and circle** with adjustable length, gap, thickness and radius
-- **Ready-made shapes:** dot, circle, chevron, diagonal, broken circle and sniper
-- **Colors** with an optional black outline and a separate circle color
-- **Click-through overlay** that stays on top
-- **Tray icon** and configurable hotkeys
-- **Interface** in Russian, Ukrainian and English
-- **Auto-update** from this repository
+## ✨ Возможности
 
-## 🚀 Quick start
+| | | |
+|---|---|---|
+| 🎯 | **Формы** | крест, точка, круг и готовые варианты |
+| 🎨 | **Цвета** | с чёрной обводкой |
+| 🖱️ | **Не мешает** | клики проходят сквозь прицел |
+| 🌍 | **Языки** | русский, украинский, английский |
+| 🔄 | **Автообновление** | при запуске |
 
-1. Set your game to **borderless windowed** mode.
-2. Run `Crosshair.exe` from a folder you can write to (not `Program Files`).
-3. Click the tray icon to open the settings.
+## 🚀 Как начать
 
-Press `Ctrl+Alt+Q` to exit. Other hotkeys can be changed in the settings.
+1. Переключите игру в режим «в окне без рамки».
+2. Скачайте и запустите программу из обычной папки (не Program Files).
+3. Откройте настройки значком в трее.
+4. Выберите форму, цвет и размер.
 
-## 📝 Notes
-
-- Requires Windows 10 or 11.
-- Crosshair does not read game memory or modify game files. Still, check your game’s rules about overlays and use it at your own risk.
+> Правила игры насчёт сторонних программ проверьте сами.
