@@ -214,10 +214,9 @@ void Command(int id)
 }
 
 // ---------- окно настроек (своя отрисовка, координаты макета) ----------
-const int UW = 974, UH = 1782;
+const int UW = 974, UH = 1712;
 float g_k = 0.5f;                       // масштаб макета
 int g_drag = -1, g_hover = -1;          // ползунок / флаг под мышью
-const wchar_t* TELEGRAM = L"TEzwiz";
 int g_knob[4] = { -1, -1, -1, -1 };         // точное положение бегунка, px макета
 
 int ValueAt(int i, int off)
@@ -250,7 +249,7 @@ Rect RowR(int i)    { return Rect(24, 788 + i * 83, 926, 74); }
 Rect ShapeR(int i) { return Rect(24 + i * 133, 1122, 128, 76); }
 Rect TrackR(int i)  { return Rect(352, 811 + i * 83, 470, 28); }
 Rect ToggleR(int i) { return Rect(24 + (i % 2) * 474, 1216 + (i / 2) * 83, 452, 76); }
-const Rect RESET_R(26, 1556, 452, 94), HIDE_R(498, 1556, 452, 94), TG_R(680, 1706, 224, 58), GRIP_R(914, 1722, 60, 60),
+const Rect RESET_R(26, 1556, 452, 94), HIDE_R(498, 1556, 452, 94), GRIP_R(914, 1652, 60, 60),
            MIN_R(662, 2, 76, 62), CLOSE_R(884, 2, 76, 62);
 
 // ---------- горячие клавиши (слот 0: меню, слот 1: прицел) ----------
@@ -564,14 +563,6 @@ void Paint(HDC dc)
     gr.FillPolygon(&dkb, dn, 3);
     Text(gr, Tr(T_TRAY), Rect(610, 1304, 336, 94), 31, C_DARK, FontStyleBold);
 
-    // подвал: только Telegram
-    gr.DrawLine(&sep, 0, 1434, UW, 1434);
-    Stripe(gr, 520, 1436, 94);
-    SolidBrush acc(C_ACC);
-    Point plane[] = { { 690, 1484 }, { 730, 1467 }, { 722, 1502 }, { 711, 1493 }, { 704, 1500 }, { 703, 1490 } };
-    gr.FillPolygon(&acc, plane, 6);
-    Text(gr, (std::wstring(L"t.me/") + TELEGRAM).c_str(), Rect(742, 1454, 172, 58), 28, C_ACC, FontStyleUnderline);
-
     gr.TranslateTransform(0, -252);
 
     // уголок для изменения размера
@@ -668,7 +659,7 @@ bool Clickable(POINT p)
     for (int i = 0; i < 4; i++) if (hit(TrackR(i))) return true;
     if (hit(ToggleR(5))) return true;
     for (int i = 0; i < 7; i++) if (hit(ShapeR(i))) return true;
-    return hit(BindR(0)) || hit(BindR(1)) || hit(RESET_R) || hit(HIDE_R) || hit(TG_R) || hit(MIN_R) || hit(CLOSE_R);
+    return hit(BindR(0)) || hit(BindR(1)) || hit(RESET_R) || hit(HIDE_R) || hit(MIN_R) || hit(CLOSE_R);
 }
 
 LRESULT CALLBACK SettingsProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
@@ -737,8 +728,6 @@ LRESULT CALLBACK SettingsProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
             if (hit(ShapeR(i))) { Command(ID_SHAPE + i); return 0; }
         if (hit(ToggleR(5))) Command(ID_CCOLOR);
         else if (hit(RESET_R)) Command(ID_RESET);
-        else if (hit(TG_R))
-            ShellExecute(h, L"open", (std::wstring(L"https://t.me/") + TELEGRAM).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
         return 0;
     case WM_MOUSEMOVE: {
         if (g_sizing) { Resize(h); return 0; }
