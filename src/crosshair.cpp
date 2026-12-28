@@ -898,6 +898,8 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE, LPSTR, int)
         L"CrosshairOverlay", L"Crosshair", WS_POPUP, 0, 0, WIN, WIN, nullptr, nullptr, inst, nullptr);
     if (!g_main || !g_overlay) return 1;
     SetLayeredWindowAttributes(g_overlay, KEY, 0, LWA_COLORKEY);
+    // прицел виден на мониторе, но не попадает на скриншоты и записи экрана (Windows 10 2004+)
+    SetWindowDisplayAffinity(g_overlay, 0x11 /* WDA_EXCLUDEFROMCAPTURE */);
 
     g_taskbarMsg = RegisterWindowMessage(L"TaskbarCreated");
     g_nid.cbSize = sizeof(g_nid);
